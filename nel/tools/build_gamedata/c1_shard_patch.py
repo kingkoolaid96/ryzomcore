@@ -50,7 +50,13 @@ printLog(log, time.strftime("%Y-%m-%d %H:%MGMT", time.gmtime(time.time())))
 printLog(log, "")
 
 # Find tools
-SevenZip = findTool(log, ToolDirectories, SevenZipTool, ToolSuffix)
+SevenZipDirectories = list(ToolDirectories)
+if os.name != "nt":
+	# Distribution-provided 7za is on PATH, not in the Ryzom build directories.
+	sevenZipOnPath = shutil.which(SevenZipTool)
+	if sevenZipOnPath:
+		SevenZipDirectories.append(os.path.dirname(sevenZipOnPath))
+SevenZip = findTool(log, SevenZipDirectories, SevenZipTool, ToolSuffix)
 
 # List the directories that will be used
 archiveDirectories = [ ]
