@@ -45,6 +45,9 @@ typedef unsigned long ulong;
 
 #include <mysql.h>
 
+// force admin module to link in
+extern void admin_modules_forceLink();
+
 using namespace NLMISC;
 using namespace NLNET;
 using namespace std;
@@ -588,6 +591,8 @@ static void cbServiceDown( const std::string& serviceName, TServiceId  serviceId
 
 void CMonitorService::init ()
 {
+	admin_modules_forceLink();
+
 	setVersion (RYZOM_PRODUCT_VERSION);
 
 	// Init the server on port
