@@ -760,7 +760,7 @@ static void addPaths(IProgressCallback &progress, const std::vector<std::string>
 
 		for (uint i = 0; i < paths.size(); i++)
 		{
-			std::string directory = NLMISC::expandEnvironmentVariables(paths[i]);
+			std::string directory = CPath::mapProjectDrive(NLMISC::expandEnvironmentVariables(paths[i]));
 
 			// only prepend prefix if path is relative
 			if (!directory.empty() && !directoryPrefix.empty() && !CPath::isAbsolutePath(directory))
