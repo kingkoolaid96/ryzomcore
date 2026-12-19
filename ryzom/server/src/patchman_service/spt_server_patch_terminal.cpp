@@ -842,7 +842,12 @@ NLMISC_CLASS_COMMAND_IMPL(CServerPatchTerminal, depDevCfg)
 	std::map<string, stringstream> inis;
 
 	CSString adminExecutorConfig;
-	adminExecutorConfig.readFromFile("..\\admin_install\\patchman\\admin_executor_service_default.dev.cfg");
+	const CSString adminExecutorTemplate = "../admin_install/patchman/admin_executor_service_default.dev.cfg";
+	if (!adminExecutorConfig.readFromFile(adminExecutorTemplate) || adminExecutorConfig.empty())
+	{
+		nlwarning("depDevCfg: failed to read nonempty AES template '%s'", adminExecutorTemplate.c_str());
+		return false;
+	}
 	adminExecutorConfig+="\n\nShardName=\"dev\";\n";
 	CSString aesRegisteredServices;
 	CSString aesAddRegisteredServices;
@@ -968,6 +973,7 @@ NLMISC_CLASS_COMMAND_IMPL(CServerPatchTerminal, depDevCfg)
 			ini << "[aes_" << NLMISC::toLowerAscii(IService::getInstance()->getHostName()) << "]\n";
 			ini << "Title=aes_" << NLMISC::toLowerAscii(IService::getInstance()->getHostName()) << "\n";
 			ini << "ReadyPattern=^[^*].+Service Console\n";
+			ini << "WorkingDirectory=" << CPath::getFullPath(DevConfigDirectory.get()) << "\n";
 			ini << "LaunchCmd=ryzom_admin_service\n";
 			ini << "LaunchArgs=-A. -C. -L. --fulladminname=admin_executor_service --shortadminname=AES\n";
 			ini << "Control=1\n";
@@ -1006,7 +1012,12 @@ NLMISC_CLASS_COMMAND_IMPL(CServerPatchTerminal, depDevCfg)
 	adminExecutorConfig << "\nAESAliasName = \"aes_" + NLMISC::toLowerAscii(IService::getInstance()->getHostName()) + "\";\n";
 
 	// write the admin_executor_service.cfg file
-	adminExecutorConfig.writeToFileIfDifferent(DevConfigDirectory.get() + "\\admin_executor_service.cfg");
+	const CSString adminExecutorFileName = CPath::standardizePath(DevConfigDirectory.get()) + "admin_executor_service.cfg";
+	if (!adminExecutorConfig.writeToFileIfDifferent(adminExecutorFileName))
+	{
+		nlwarning("depDevCfg: failed to write AES config '%s'", adminExecutorFileName.c_str());
+		return false;
+	}
 
 	return true;
 }
