@@ -254,6 +254,8 @@ def GeneratePathScript():
 	export("RC_CLIENT_DIRS_DEBUG", os.path.join(clientDir, "bin"))
 	export("RC_SERVER_DIRS_RELEASE", os.path.join(serverDir, "bin"))
 	export("RC_SERVER_DIRS_DEBUG", os.path.join(serverDir, "bin"))
+	# The native development binaries are also the Linux shard distribution payload.
+	export("RC_SERVER_DIRS_FV", os.path.join(serverDir, "bin"))
 	export("RC_TOOLS_DIRS_RELEASE", os.path.join(toolsDir, "bin") + os.pathsep + os.path.join(serverDir, "bin"))
 	export("RC_TOOLS_DIRS_DEBUG", os.path.join(toolsDir, "bin") + os.pathsep + os.path.join(serverDir, "bin"))
 	# The system libraries are where the linker finds them
