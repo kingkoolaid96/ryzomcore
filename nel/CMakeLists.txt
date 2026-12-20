@@ -17,6 +17,11 @@ IF(WITH_3D)
   IF(HUNTER_ENABLED)
     HUNTER_ADD_PACKAGE(freetype)
     FIND_PACKAGE(freetype CONFIG REQUIRED)
+    # Match FindFreetype's contract for nel3d and package dependency metadata.
+    SET(FREETYPE_FOUND ${freetype_FOUND})
+    IF(NOT TARGET Freetype::Freetype)
+      ADD_LIBRARY(Freetype::Freetype ALIAS freetype::freetype)
+    ENDIF()
     SET(FREETYPE_LIBRARIES freetype::freetype)
   ELSEIF(EMSCRIPTEN)
     # Emscripten provides FreeType as a port via -sUSE_FREETYPE=1
