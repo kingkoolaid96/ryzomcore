@@ -1,0 +1,58 @@
+{
+  "base_commit": "ae413b45838e9ac103f04e1c5eec429855d1f57c",
+  "reference_sha256": "ad82e2c292fa9ad91b8ad89dd5407f626766bcf3647b93556940353524b198c6",
+  "source_tokens_sha256": "b0c9e0e7ea9dd0d4be4c278830cc6ead193ef655b4ebe8e96d56c8b04bcae76c",
+  "source_token_count": 1767,
+  "old_header_sha256": "5693adec6acd0ba25d2e7dbdf49e92a006ffc1c3b1f5aafe795ac3b4505f3d93",
+  "unused": [
+    "a_arbfp1_earlyexit",
+    "a_arbfp1_ps3",
+    "a_arbfp1_test",
+    "a_ps_2_0_earlyexit",
+    "a_ps_2_0_ps3",
+    "a_ps_2_0_test_avg",
+    "a_ps_2_0_test_t0"
+  ],
+  "payloads": {
+    "a_arbfp1": {
+      "bytes": 6833,
+      "sha256": "54638b575214497ca1e1532e35861ab00e425aab32feb1cbf916fbbe4c610009",
+      "tokens": 3808
+    },
+    "a_fxaaBody": {
+      "bytes": 5895,
+      "sha256": "45e881ab143bc8a259dbd7bad8350ed54d7d8556efff0857b664140da094bfad",
+      "tokens": 1449
+    },
+    "a_glsl300esf": {
+      "bytes": 250,
+      "sha256": "84aa977ea2ddb1a6796ff0035d0eccb0277ea8fdc1d5a66145728a0c25af6e6c",
+      "tokens": 25
+    },
+    "a_glsl300esv": {
+      "bytes": 318,
+      "sha256": "f0c2434db7440f9449f6a0ac0ceb1ceec3a6228aa48aaed55ec84e6230f704b4",
+      "tokens": 62
+    },
+    "a_glsl330f": {
+      "bytes": 6209,
+      "sha256": "ede562a83a74da66f25d2f4c090d0240db965f51c2c415d53bb6b0bc143adcfd",
+      "tokens": 1492
+    },
+    "a_glsl330v": {
+      "bytes": 382,
+      "sha256": "4c501445e08f289f2dc83c5bc18a1a7e32e1cf996f6a27fd3da25eecaa55d62e",
+      "tokens": 76
+    },
+    "a_nelvp": {
+      "bytes": 157,
+      "sha256": "c3f30ed46b7314e6a91f39a253ea2c091957977d86842b39b14718838eb8d5b2",
+      "tokens": 90
+    },
+    "a_ps_2_0": {
+      "bytes": 6325,
+      "sha256": "fe42386e49bb88d4d237c97f03f286cbd0a8970f780e0ddb1921df9539b8473d",
+      "tokens": 3227
+    }
+  }
+}
